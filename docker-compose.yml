@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: swift-mongodb
+    environment:
+      MONGO_INITDB_DATABASE: swiftdb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - swift-network
+
+  app:
+    build: .
+    container_name: swift-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/swiftdb
+    depends_on:
+      - mongodb
+    networks:
+      - swift-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  swift-network:
+    driver: bridge

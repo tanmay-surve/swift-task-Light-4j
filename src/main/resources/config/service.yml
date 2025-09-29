@@ -1,0 +1,12 @@
+singletons:
+    - com.networknt.server.Server
+    - com.networknt.handler.MiddlewareHandler:
+          - com.networknt.metrics.MetricsHandler
+          - com.networknt.traceability.TraceabilityHandler
+          - com.networknt.correlation.CorrelationHandler
+          - com.networknt.openapi.OpenApiHandler
+          - com.networknt.body.BodyHandler
+          - com.networknt.audit.AuditHandler
+          - com.networknt.security.SecurityHandler
+          - com.networknt.exception.ExceptionHandler
+          - com.networknt.handler.LightHttpHandler

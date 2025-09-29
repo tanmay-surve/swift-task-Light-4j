@@ -1,0 +1,61 @@
+enabled: true
+
+handlers:
+  - com.networknt.exception.ExceptionHandler@exception
+  - com.networknt.metrics.MetricsHandler@metrics
+  - com.networknt.traceability.TraceabilityHandler@traceability
+  - com.networknt.correlation.CorrelationHandler@correlation
+  - com.networknt.body.BodyHandler@body
+  - com.networknt.petstore.handler.LoadUsersHandler@loadUsersHandler
+  - com.networknt.petstore.handler.DeleteAllUsersHandler@deleteAllUsersHandler
+  - com.networknt.petstore.handler.DeleteUserHandler@deleteUserHandler
+  - com.networknt.petstore.handler.GetUserHandler@getUserHandler
+  - com.networknt.petstore.handler.PutUserHandler@putUserHandler
+  - com.networknt.petstore.handler.PostUserHandler@postUserHandler
+  - com.networknt.petstore.handler.PostUserHandler@post
+
+chains:
+  default:
+    - exception
+    - metrics
+    - traceability
+    - correlation
+    - body
+
+paths:
+  - path: '/load'
+    method: 'GET'
+    exec:
+      - loadUsersHandler
+
+  - path: '/users'
+    method: 'DELETE'
+    exec:
+      - deleteAllUsersHandler
+
+  - path: '/users/{userId}'
+    method: 'DELETE'
+    exec:
+      - deleteUserHandler
+
+  - path: '/users/{userId}'
+    method: 'GET'
+    exec:
+      - getUserHandler
+
+  - path: '/users'
+    method: 'PUT'
+    exec:
+      - body
+      - putUserHandler
+
+  - path: '/users/{userId}'
+    method: 'POST'
+    exec:
+      - body
+      - postUserHandler
+  - path: '/post/{userId}'
+    method: 'GET'
+    exec:
+      - body
+      - post

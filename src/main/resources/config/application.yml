@@ -1,0 +1,19 @@
+# Server configuration
+server:
+  address: 0.0.0.0
+  httpPort: 8080
+  httpsPort: 8443
+  enableHttp: true
+  enableHttps: false
+
+# Handler configuration
+handler:
+  config:
+    # Enable request/response logging
+    enableReqResLog: true
+
+# Body parser configuration
+body:
+  config:
+    # Maximum request body size (10MB)
+    maxReqSize: 10485760
